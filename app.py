@@ -34,13 +34,13 @@ st.info(
 
 # ---------------- DATASET ----------------
 
-TRAIN_PATH = "dataset/mitbih_train.csv"
-TEST_PATH = "dataset/mitbih_test.csv"
+TRAIN_URL = "https://huggingface.co/datasets/Ish26/arrythmiadetection/resolve/main/mitbih_train.csv"
+TEST_URL = "https://huggingface.co/datasets/Ish26/arrythmiadetection/resolve/main/mitbih_test.csv"
 
 @st.cache_data
 def load_data():
-    train = pd.read_csv(TRAIN_PATH, header=None)
-    test = pd.read_csv(TEST_PATH, header=None)
+    train = pd.read_csv(TRAIN_URL, header=None)
+    test = pd.read_csv(TEST_URL, header=None)
 
     if train.shape[1] != 188 or test.shape[1] != 188:
         raise ValueError(
